@@ -1,3 +1,10 @@
+## [1.22.2](https://github.com/dev-geddy/backflip/compare/v1.22.1...v1.22.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** patch critical advisories in vite and cross-spawn ([#58](https://github.com/dev-geddy/backflip/issues/58)) ([18e83f9](https://github.com/dev-geddy/backflip/commit/18e83f9289daf5e93f761ae099190b4f0f9c32e0))
+
 ## [1.22.1](https://github.com/dev-geddy/backflip/compare/v1.22.0...v1.22.1) (2026-11-23)
 
 
