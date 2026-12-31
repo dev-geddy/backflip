@@ -36,6 +36,7 @@
     "packages/*"
   ],
   "resolutions": {
-    "htmlparser2@npm:8.0.2/domutils": "^4.1.0"
+    "htmlparser2@npm:8.0.2/domutils": "^4.1.0",
+    "@semantic-release/npm/npm": "portal:./tools/npm-stub"
   }
 }
