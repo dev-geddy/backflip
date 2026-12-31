@@ -34,5 +34,8 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "resolutions": {
+    "htmlparser2@npm:8.0.2/domutils": "^4.1.0"
+  }
 }

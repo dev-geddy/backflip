@@ -157,3 +157,10 @@ The `apps/web/package.json` version (0.1.0-ish, private workspace) is unrelated 
 - `backflip-http.conf` declares `limit_req_zone ... zone=backflip_telemetry:10m rate=5r/m`; `backflip.conf` applies it to `location = /api/public/telemetry/start` with `burst=5 nodelay`, `limit_req_status 429`, and `client_max_body_size 2k` (a well-formed report is ~120 bytes). Satisfies `L2-DEVOPS-27`.
 - Rate matches the app's burst budget (`L2-TELEMETRY-05`) on purpose: the app's copy resets on every deploy, nginx's does not.
 - Caddy flavor has no zone, same gap as the OAuth endpoints (`L2-DEVOPS-26`). Adding one needs the `caddy-ratelimit` plugin, i.e. a custom Caddy build — not worth it for a counter.
+
+## Dependency overrides (root `package.json` `resolutions`)
+- `htmlparser2@npm:8.0.2/domutils` → `^4.1.0`. Why: `@react-email/render` → `html-to-text@9` → `htmlparser2@8` → `domutils@3` (high advisory, fixed only in domutils 4). Parser stays htmlparser2 8, so email HTML + plain text are unchanged (`L2-EMAIL-14`).
+- domutils 4 is ESM-only, htmlparser2 8 CJS `require`s it: needs Node ≥20.19 outside the Next bundle; Turbopack inlines it in the standalone build. htmlparser2 8 nodes are domhandler 5, domutils 4 types against 6; `html-to-text` calls no `DomUtils`.
+- Key names the exact parser version: a new `htmlparser2` 8.x release silently drops the override. Drop it on purpose once `html-to-text` depends on a parser using domutils 4; check with `corepack yarn why domutils`.
+- No `tar` override, on purpose: tar 8 replaced the stream API, which breaks `pacote`, `libnpmdiff`, `npm` 11 and `node-gyp` 12 at runtime (config-load checks such as `semantic-release --dry-run` do not catch it). Those stay on tar 7 with open high advisories until their parents move to tar 8.
+- `promzard`: high advisory, no fixed release.
