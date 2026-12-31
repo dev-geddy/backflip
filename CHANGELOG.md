@@ -1,3 +1,10 @@
+## [1.22.4](https://github.com/dev-geddy/backflip/compare/v1.22.3...v1.22.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** drop the npm bundled with semantic-release ([#60](https://github.com/dev-geddy/backflip/issues/60)) ([48fc4fe](https://github.com/dev-geddy/backflip/commit/48fc4fe4924020a061572625156bf5ba98dc52a6))
+
 ## [1.22.3](https://github.com/dev-geddy/backflip/compare/v1.22.2...v1.22.3) (2026-12-31)
 
 
