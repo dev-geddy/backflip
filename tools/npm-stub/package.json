@@ -1,0 +1,6 @@
+{
+  "name": "npm",
+  "version": "0.0.0-stub",
+  "private": true,
+  "description": "Empty stand-in for @semantic-release/npm's `npm` dependency; the release runner's own npm is used instead"
+}
