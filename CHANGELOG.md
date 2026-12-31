@@ -1,3 +1,10 @@
+## [1.22.3](https://github.com/dev-geddy/backflip/compare/v1.22.2...v1.22.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** patch high advisories in domutils, js-yaml and transitive deps ([#59](https://github.com/dev-geddy/backflip/issues/59)) ([3954aa1](https://github.com/dev-geddy/backflip/commit/3954aa1d275839a57b82c4dc5f994c28f5703c56))
+
 ## [1.22.2](https://github.com/dev-geddy/backflip/compare/v1.22.1...v1.22.2) (2026-12-30)
 
 
